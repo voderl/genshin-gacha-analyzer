@@ -5906,10 +5906,10 @@ gauge@~2.7.3:
     strip-ansi "^3.0.1"
     wide-align "^1.1.0"
 
-genshin-db@^5.2.10:
-  version "5.2.10"
-  resolved "https://registry.yarnpkg.com/genshin-db/-/genshin-db-5.2.10.tgz#8f986505b83ede40d689b3d399bb87607d7de6c9"
-  integrity sha512-1Lev6wYvrygpSKOENAV9cYZxwp8Q71LgrcDpP7Qp4fe50Deg1d63IkGrj+JanmYSBPreQfVnJ8iymTaFHMKphQ==
+genshin-db@^5.2.18:
+  version "5.2.18"
+  resolved "https://registry.yarnpkg.com/genshin-db/-/genshin-db-5.2.18.tgz#ddd8bd36a29bf7659bd0c0ba3a7fe7c14ff859e7"
+  integrity sha512-kcnOttA7et2gEpg3jygXGxKOMP6M8ETTx5FvCU73mSF/FVbxMrtYtp95PJ6pUtV4/8NGBHzk0MpfZDrDvBWTgQ==
   dependencies:
     fuzzysort "^1.1.4"
     pako "^2.0.4"
