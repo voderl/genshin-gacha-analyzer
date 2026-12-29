@@ -17,12 +17,15 @@ enum ControlAction {
   matchOne = '0', // 单抽 或者 十连
   matchTen = '1',
   changePool = '2', // 换池子
+  changeToChronicled = '3',
 }
 
 const ControlActionMap = {
   [ControlAction.matchOne]: '1',
   [ControlAction.matchTen]: '01',
   [ControlAction.changePool]: '001',
+  // 原有的池子编码已用满，使用空闲的控制码以兼容旧链接。
+  [ControlAction.changeToChronicled]: '000',
 };
 
 const controlActionUtils = createHuffmanUtils(ControlActionMap);
@@ -39,6 +42,9 @@ const SEPARATOR = ':'; // 压缩时没用到的字符
 const VERSION = 1;
 
 function encodeChangePool(poolType: string) {
+  if (poolType === 'chronicled') {
+    return controlActionUtils.encodeOnce(ControlAction.changeToChronicled);
+  }
   return (
     controlActionUtils.encodeOnce(ControlAction.changePool) + poolTypeUtils.encodeOnce(poolType)
   );
@@ -47,7 +53,7 @@ function encodeChangePool(poolType: string) {
 export function encode(data: Omit<TParsedData, 'all'>) {
   console.log('encode');
   const allDataItem = sortBy(
-    flatten([data.character, data.weapon, data.novice, data.permanent]),
+    flatten([data.character, data.weapon, data.novice, data.permanent, data.chronicled]),
     (item) => item.date,
   );
 
@@ -100,6 +106,7 @@ export function decode(str: string): Omit<TParsedData, 'all'> {
     weapon: [],
     novice: [],
     permanent: [],
+    chronicled: [],
   } as any;
 
   const indexRef = {
@@ -122,6 +129,8 @@ export function decode(str: string): Omit<TParsedData, 'all'> {
       }
     } else if (action === ControlAction.changePool) {
       currentPool = poolTypeUtils.decodeOnce(encodedDataStr, indexRef);
+    } else if (action === ControlAction.changeToChronicled) {
+      currentPool = 'chronicled';
     } else {
       throw new Error('unmatched action');
     }

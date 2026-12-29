@@ -12,6 +12,7 @@ export function getPoolName(poolType: TPoolType) {
     weapon: i18n`武器活动祈愿`,
     permanent: i18n`常驻祈愿`,
     novice: i18n`新手祈愿`,
+    chronicled: i18n`集录祈愿`,
   };
   return nameMap[poolType];
 }

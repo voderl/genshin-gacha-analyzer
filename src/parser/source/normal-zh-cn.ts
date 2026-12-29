@@ -15,6 +15,7 @@ export default <TSourceConfig>{
       weapon: '武器活动祈愿',
       permanent: '常驻祈愿',
       novice: '新手祈愿',
+      chronicled: '集录祈愿',
     };
   },
   parseItem(item) {

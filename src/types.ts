@@ -37,12 +37,7 @@ export type Source = {
   gacha: GachaCacheType;
   data: Data;
   day: DayCacheType;
-  pools: {
-    character: DataItem[];
-    weapon: DataItem[];
-    novice: DataItem[];
-    permanent: DataItem[];
-  };
+  pools: Omit<TParsedData, 'all'>;
 };
 export type PoolType = {
   from: number;

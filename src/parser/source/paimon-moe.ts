@@ -17,6 +17,7 @@ export default <TSourceConfig>{
       weapon: 'Weapon Event',
       permanent: 'Standard',
       novice: `Beginners' Wish`,
+      chronicled: 'Chronicled Wish',
     };
   },
   parseItem(item) {

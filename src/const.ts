@@ -47,4 +47,10 @@ export const DATA_INFO = (window as any).DATA_INFO as {
   };
 };
 
-export const POOL_TYPES: Array<TPoolType> = ['character', 'weapon', 'permanent', 'novice'];
+export const POOL_TYPES: Array<TPoolType> = [
+  'character',
+  'weapon',
+  'permanent',
+  'novice',
+  'chronicled',
+];
