@@ -65,9 +65,14 @@ export function encode(data: Omit<TParsedData, 'all'>) {
     }
     dates.push(current.date);
 
-    if (i < len - 1 && allDataItem[i + 1].date === current.date) {
+    // 十条共用一个时间和池子，只有这两项都一致时才可以合并编码。
+    const group = allDataItem.slice(i, i + 10);
+    if (
+      group.length === 10 &&
+      group.every((item) => item.date === current.date && item.poolType === current.poolType)
+    ) {
       dataStrArr.push(controlActionUtils.encodeOnce(ControlAction.matchTen));
-      allDataItem.slice(i, i + 10).forEach(walk);
+      group.forEach(walk);
       i = i + 10;
     } else {
       dataStrArr.push(controlActionUtils.encodeOnce(ControlAction.matchOne));
