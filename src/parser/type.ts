@@ -21,6 +21,7 @@ export type TParsedData = {
   weapon: TParsedItem[];
   permanent: TParsedItem[];
   novice: TParsedItem[];
+  chronicled: TParsedItem[];
   all: TParsedItem[];
 };
 
@@ -30,7 +31,7 @@ export type TParsedItem = {
   time: string;
   name: string;
   type: 'weapon' | 'character';
-  poolType: 'character' | 'weapon' | 'permanent' | 'novice';
+  poolType: 'character' | 'weapon' | 'permanent' | 'novice' | 'chronicled';
   rarity: number;
   total: number;
   pity: number;
@@ -65,6 +66,7 @@ export type TJsonSourceConfig<T = unknown> = {
     weapon: TItem[];
     permanent: TItem[];
     novice: TItem[];
+    chronicled: TItem[];
   };
 };
 
@@ -90,6 +92,7 @@ export type TXlsxSourceConfig = {
     weapon: string | string[];
     permanent: string | string[];
     novice: string | string[];
+    chronicled: string | string[];
   };
   /**
    * if return false, this item will be ignored.

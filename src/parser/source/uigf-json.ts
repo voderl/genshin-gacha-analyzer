@@ -3,7 +3,7 @@ import _ from 'lodash';
 import { getItemKeyFromName } from 'utils';
 import { TJsonSourceConfig } from '../type';
 
-type TPoolType = '100' | '200' | '301' | '302' | '400';
+type TPoolType = '100' | '200' | '301' | '302' | '400' | '500';
 
 export default <
   TJsonSourceConfig<{
@@ -74,6 +74,7 @@ export default <
       weapon: filterByPoolType(['302']),
       novice: filterByPoolType(['100']),
       permanent: filterByPoolType(['200']),
+      chronicled: filterByPoolType(['500']),
     };
   },
 };
